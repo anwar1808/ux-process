@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX research process — Anwar Abdulhaqq</title>
+<meta name="description" content="How I approach a problem, incorporate research, and inform design decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14110f;
+    --ink-soft: #2a2622;
+    --paper: #faf7f2;
+    --paper-warm: #f4eee4;
+    --rule: #d9d2c4;
+    --accent: #6b4f2c;
+    --accent-soft: #8a6a3f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 28px 96px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 46px);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .deck {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.5;
+  }
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 48px 0 14px;
+    letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 18px; }
+  p strong { font-weight: 600; }
+  em { font-style: italic; }
+  .lede {
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .footnote {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .footnote p { margin: 0 0 8px; }
+  .signoff {
+    margin-top: 56px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--ink); }
+  @media (max-width: 540px) {
+    main { padding: 44px 22px 72px; }
+    body { font-size: 16px; }
+    .lede { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="page-header">
+    <p class="kicker">UX research process</p>
+    <h1>How I approach a problem, incorporate <em>research</em>, and inform design decisions.</h1>
+    <p class="deck">Anwar Abdulhaqq · Senior UX Researcher</p>
+  </header>
+
+  <p class="lede">My process is more sequence than checklist. Three questions drive the work: where's the risk, what's the most invalidated assumption, and how reversible is the decision if we're wrong? Method comes after that — never before.</p>
+
+  <h2>Approaching a problem</h2>
+  <p>I start by locating the risk, not the brief. Most research requests land already framed as a feature question; the senior researcher's job is to ask whether that's the real question. Often it isn't.</p>
+  <p>On Project Charon at Ledger — a Tony Fadell-inspired NFC card<sup><a href="#fn1">1</a></sup> that would have hidden the 24-word seed phrase from users during setup — leadership was framing it as a usability problem (<em>"can we make setup simpler?"</em>). The actual risk was that the proposition broke the universal mental model of self-custody, and shipping it as proposed would cost reputation, not adoption. Reframing the problem before any fieldwork happens is most of where senior research earns its seat.</p>
+
+  <h2>Incorporating research</h2>
+  <p>Two principles: <strong>coalition before conclusion</strong>, and <strong>retrieval before commissioning</strong>.</p>
+  <p>For Charon I built an internal coalition — French PM, Senior Engineer, Senior Designer — and ran 1:1s with US leadership in parallel before any study brief was written. By the time findings landed, key stakeholders had already absorbed early signals; the recommendation walked into a room mid-conversation, not cold.</p>
+  <p>On retrieval: I lobbied to introduce an AI-augmented research repo at Ledger (Marvin) precisely so PMs could interrogate past insights directly instead of commissioning rediscovery. Every study went out as a 1-page decision-ready brief over a long-form report — recommendation on top, evidence beneath, trade-off named explicitly. Research that requires the reader to translate it doesn't get translated; it gets archived.</p>
+
+  <h2>Informing design decisions</h2>
+  <p>I frame recommendations in the org's own decision vocabulary — OKRs, roadmap commitments, parity, scope cuts — not researcher language.</p>
+  <p>On Charon, the decisive insight was narrow: users didn't need the words hidden <em>during</em> setup, they needed to know they could view them <em>on demand after</em> setup. That single distinction turned a product that would have broken the mental model into one that accommodated it. Charon shipped with on-demand 24-word viewing. The structural outcome mattered more than the feature outcome — UXR earned a day-zero seat at the table for high-risk decisions from then on.</p>
+  <p>On a separate Ledger study (Passkey on the Stax touchscreen device), the same posture surfaced that the commercial thesis — <em>"Passkey will drive hardware sales"</em> — was structurally blocked by the brand's own equity; users filed Ledger as a vault, not a daily-carry device, and weren't going to buy a second one. The recommendation went out in product language: keep building, remove the sales OKR, ship as tactical parity. That phrase travels through the org under its own steam; <em>"low confidence in commercial thesis"</em> gets read once and filed.</p>
+
+  <h2>The posture underneath</h2>
+  <p>I'm a research realist, not a research purist. I'll kill research the business doesn't need, push back when the brief's question isn't the real question, and frame trade-offs as <em>"insurance cost vs engineering cost"</em> — the framing I've found actually lands with PMs and founders.</p>
+
+  <p class="signoff">— Anwar</p>
+
+  <aside class="footnote" id="fn1">
+    <p><strong>1.</strong> Tony Fadell is the original designer of the Apple iPod and a key figure behind the iPhone. He went on to co-found Nest. At the time of Project Charon, he was advising Ledger leadership; the Chief Experience Officer's stated ambition was to make Ledger <em>"the Apple of crypto."</em></p>
+  </aside>
+</main>
+
+</body>
+</html>
